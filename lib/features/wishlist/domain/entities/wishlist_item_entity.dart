@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+
 import '../../../home/domain/entities/category_entity.dart';
 import '../../../home/domain/entities/product_entity.dart';
 
@@ -54,13 +55,13 @@ class WishlistItemEntity extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        title,
-        price,
-        imageUrl,
-        rating,
-        discountPercentage,
-        brand,
-        categoryName,
-      ];
+    id,
+    title,
+    price,
+    imageUrl,
+    rating,
+    discountPercentage,
+    brand,
+    categoryName,
+  ];
 }

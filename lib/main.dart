@@ -23,7 +23,9 @@ class MyApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (context) => getIt<CartCubit>()..getCart()),
         BlocProvider(create: (context) => getIt<ProfileCubit>()),
-        BlocProvider(create: (context) => getIt<WishlistCubit>()..getWishlist()),
+        BlocProvider(
+          create: (context) => getIt<WishlistCubit>()..getWishlist(),
+        ),
       ],
       child: MaterialApp.router(
         title: AppStrings.appName,

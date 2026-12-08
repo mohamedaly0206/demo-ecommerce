@@ -1,4 +1,5 @@
 import 'package:injectable/injectable.dart';
+
 import '../../../../config/base_response/base_response.dart';
 import '../../../../config/security_storage/security_storage.dart';
 import '../../../../core/errors/failures.dart';

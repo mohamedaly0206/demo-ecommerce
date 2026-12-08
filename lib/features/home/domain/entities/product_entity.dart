@@ -8,12 +8,7 @@ class ReviewEntity extends Equatable {
   final DateTime? date;
   final String? reviewerName;
 
-  const ReviewEntity({
-    this.rating,
-    this.comment,
-    this.date,
-    this.reviewerName,
-  });
+  const ReviewEntity({this.rating, this.comment, this.date, this.reviewerName});
 
   @override
   List<Object?> get props => [rating, comment, date, reviewerName];
@@ -72,17 +67,17 @@ class ProductEntity extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        title,
-        price,
-        description,
-        category,
-        images,
-        thumbnail,
-        rating,
-        discountPercentage,
-        stock,
-        brand,
-        reviews,
-      ];
+    id,
+    title,
+    price,
+    description,
+    category,
+    images,
+    thumbnail,
+    rating,
+    discountPercentage,
+    stock,
+    brand,
+    reviews,
+  ];
 }

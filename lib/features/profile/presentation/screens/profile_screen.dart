@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../core/routes/app_routes.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/values/app_strings.dart';
@@ -32,7 +33,8 @@ class ProfileScreen extends StatelessWidget {
           builder: (context, state) {
             final user = state.userState.data;
             final isLoading = state.userState.isLoading && user == null;
-            final hasError = state.userState.errorMessage != null && user == null;
+            final hasError =
+                state.userState.errorMessage != null && user == null;
             final imageUrl = user?.image;
 
             return Column(
@@ -88,10 +90,11 @@ class ProfileScreen extends StatelessWidget {
                           radius: 56,
                           backgroundImage:
                               imageUrl != null && imageUrl.isNotEmpty
-                                  ? NetworkImage(imageUrl)
-                                  : null,
-                          backgroundColor:
-                              AppTheme.primary.withValues(alpha: 0.1),
+                              ? NetworkImage(imageUrl)
+                              : null,
+                          backgroundColor: AppTheme.primary.withValues(
+                            alpha: 0.1,
+                          ),
                           child: imageUrl == null || imageUrl.isEmpty
                               ? const Icon(
                                   Icons.person,
@@ -126,10 +129,7 @@ class ProfileScreen extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     user?.email ?? '',
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.grey.shade600,
-                    ),
+                    style: TextStyle(fontSize: 16, color: Colors.grey.shade600),
                   ),
                 ],
                 const SizedBox(height: 32),

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+
 import '../../../../config/base_response/base_response.dart';
 import '../../../../config/base_state/base_state.dart';
 import '../../../../core/values/app_strings.dart';
@@ -84,11 +85,13 @@ class HomeCubit extends Cubit<HomeState> {
     required String? categorySlug,
   }) async {
     _searchDebounce?.cancel();
-    emit(state.copyWith(
-      selectedCategoryIndex: index,
-      selectedCategorySlug: categorySlug,
-      searchQuery: '',
-    ));
+    emit(
+      state.copyWith(
+        selectedCategoryIndex: index,
+        selectedCategorySlug: categorySlug,
+        searchQuery: '',
+      ),
+    );
 
     await _loadCurrentProducts();
   }
@@ -176,7 +179,7 @@ class HomeCubit extends Cubit<HomeState> {
   Future<void> _fetchProducts({
     required bool isPagination,
     required Future<BaseResponse<List<ProductEntity>>> Function(int skip)
-        fetcher,
+    fetcher,
   }) async {
     if (isPagination) {
       if (state.isLoadingMore ||
@@ -187,11 +190,13 @@ class HomeCubit extends Cubit<HomeState> {
       emit(state.copyWith(isLoadingMore: true));
     } else {
       _skip = 0;
-      emit(state.copyWith(
-        productsState: const BaseState(isLoading: true),
-        hasMoreProducts: true,
-        isLoadingMore: false,
-      ));
+      emit(
+        state.copyWith(
+          productsState: const BaseState(isLoading: true),
+          hasMoreProducts: true,
+          isLoadingMore: false,
+        ),
+      );
     }
 
     final response = await fetcher(_skip);
@@ -199,8 +204,9 @@ class HomeCubit extends Cubit<HomeState> {
 
     if (response is SuccessBaseResponse<List<ProductEntity>>) {
       final newProducts = response.data;
-      final currentProducts =
-          isPagination ? (state.productsState.data ?? []) : <ProductEntity>[];
+      final currentProducts = isPagination
+          ? (state.productsState.data ?? [])
+          : <ProductEntity>[];
       final allProducts = [...currentProducts, ...newProducts];
       _skip += newProducts.length;
 
@@ -208,10 +214,7 @@ class HomeCubit extends Cubit<HomeState> {
         state.copyWith(
           isLoadingMore: false,
           hasMoreProducts: newProducts.length == _limit,
-          productsState: BaseState(
-            isLoading: false,
-            data: allProducts,
-          ),
+          productsState: BaseState(isLoading: false, data: allProducts),
         ),
       );
     } else if (response is ErrorBaseResponse<List<ProductEntity>>) {

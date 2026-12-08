@@ -1,4 +1,5 @@
 import 'package:injectable/injectable.dart';
+
 import '../repo/profile_repo_contract.dart';
 
 @injectable

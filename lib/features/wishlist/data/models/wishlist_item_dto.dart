@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import '../../domain/entities/wishlist_item_entity.dart';
 
 List<WishlistItemDto> wishlistItemDtoListFromJson(String str) =>
@@ -44,15 +45,15 @@ class WishlistItemDto {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'title': title,
-        'price': price,
-        'imageUrl': imageUrl,
-        'rating': rating,
-        'discountPercentage': discountPercentage,
-        'brand': brand,
-        'categoryName': categoryName,
-      };
+    'id': id,
+    'title': title,
+    'price': price,
+    'imageUrl': imageUrl,
+    'rating': rating,
+    'discountPercentage': discountPercentage,
+    'brand': brand,
+    'categoryName': categoryName,
+  };
 
   factory WishlistItemDto.fromDomain(WishlistItemEntity entity) {
     return WishlistItemDto(

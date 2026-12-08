@@ -1,4 +1,5 @@
 import 'package:injectable/injectable.dart';
+
 import '../../../../config/base_response/base_response.dart';
 import '../entities/wishlist_item_entity.dart';
 import '../repo/wishlist_repo_contract.dart';
@@ -9,9 +10,7 @@ class ToggleWishlistUseCase {
 
   ToggleWishlistUseCase(this._wishlistRepo);
 
-  Future<BaseResponse<List<WishlistItemEntity>>> call(
-    WishlistItemEntity item,
-  ) {
+  Future<BaseResponse<List<WishlistItemEntity>>> call(WishlistItemEntity item) {
     return _wishlistRepo.toggleWishlist(item);
   }
 }

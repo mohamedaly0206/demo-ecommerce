@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+
 import '../../../../config/base_response/base_response.dart';
 import '../../../../config/base_state/base_state.dart';
 import '../../domain/entities/user_entity.dart';
@@ -12,10 +13,8 @@ class ProfileCubit extends Cubit<ProfileState> {
   final GetCurrentUserUseCase _getCurrentUserUseCase;
   final LogoutUseCase _logoutUseCase;
 
-  ProfileCubit(
-    this._getCurrentUserUseCase,
-    this._logoutUseCase,
-  ) : super(const ProfileState());
+  ProfileCubit(this._getCurrentUserUseCase, this._logoutUseCase)
+    : super(const ProfileState());
 
   @override
   void emit(ProfileState state) {

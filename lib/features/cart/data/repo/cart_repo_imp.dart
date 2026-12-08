@@ -39,7 +39,6 @@ class CartRepoImp implements CartRepoContract {
           price: existing.price,
           imageUrl: existing.imageUrl,
           quantity: existing.quantity + itemDto.quantity,
-       
         );
       } else {
         dtos.add(itemDto);
@@ -72,7 +71,6 @@ class CartRepoImp implements CartRepoContract {
             price: current.price,
             imageUrl: current.imageUrl,
             quantity: quantity,
-         
           );
         }
       }

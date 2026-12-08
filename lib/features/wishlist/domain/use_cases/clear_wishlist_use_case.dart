@@ -1,4 +1,5 @@
 import 'package:injectable/injectable.dart';
+
 import '../../../../config/base_response/base_response.dart';
 import '../repo/wishlist_repo_contract.dart';
 

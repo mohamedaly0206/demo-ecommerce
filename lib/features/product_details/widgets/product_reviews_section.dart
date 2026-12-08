@@ -7,10 +7,7 @@ import 'review_card.dart';
 class ProductReviewsSection extends StatelessWidget {
   final ProductEntity product;
 
-  const ProductReviewsSection({
-    super.key,
-    required this.product,
-  });
+  const ProductReviewsSection({super.key, required this.product});
 
   @override
   Widget build(BuildContext context) {
@@ -21,9 +18,8 @@ class ProductReviewsSection extends StatelessWidget {
       children: [
         Text(
           '${AppStrings.reviews} (${reviews.length})',
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+          style: Theme.of(context).textTheme.titleLarge
+              ?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
         if (reviews.isEmpty)

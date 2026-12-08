@@ -1,6 +1,7 @@
 import 'package:demo_ecommerce/config/di/di.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../../core/theme/theme.dart';
 import '../../../../core/values/app_strings.dart';
 import '../cubit/home_cubit.dart';
@@ -99,10 +100,7 @@ class _HomeScreenContentState extends State<_HomeScreenContent> {
                 state.productsState.errorMessage;
             if (error != null) {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(error),
-                  backgroundColor: Colors.red,
-                ),
+                SnackBar(content: Text(error), backgroundColor: Colors.red),
               );
             }
           },
@@ -122,17 +120,13 @@ class _HomeScreenContentState extends State<_HomeScreenContent> {
                         const SizedBox(height: 32),
                         Text(
                           AppStrings.explore,
-                          style: Theme.of(context)
-                              .textTheme
-                              .displayLarge
+                          style: Theme.of(context).textTheme.displayLarge
                               ?.copyWith(fontSize: 36),
                         ),
                         const SizedBox(height: 8),
                         Text(
                           AppStrings.bestTrendyCollection,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
+                          style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(fontSize: 18),
                         ),
                         const SizedBox(height: 32),
@@ -142,8 +136,9 @@ class _HomeScreenContentState extends State<_HomeScreenContent> {
                             return HomeSearchBar(
                               controller: _searchController,
                               hasActiveSort: hasActiveSort,
-                              onChanged: (value) =>
-                                  context.read<HomeCubit>().onSearchChanged(value),
+                              onChanged: (value) => context
+                                  .read<HomeCubit>()
+                                  .onSearchChanged(value),
                               onClear: () {
                                 _searchController.clear();
                                 context.read<HomeCubit>().clearSearch();
@@ -258,9 +253,9 @@ class _CategoriesSection extends StatelessWidget {
                   if (state.selectedCategoryIndex != index) {
                     onCategoryChanged();
                     context.read<HomeCubit>().selectCategory(
-                          index: index,
-                          categorySlug: category.slug,
-                        );
+                      index: index,
+                      categorySlug: category.slug,
+                    );
                   }
                 },
               );

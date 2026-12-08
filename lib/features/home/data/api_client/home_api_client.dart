@@ -73,13 +73,9 @@ class HomeApiClient {
 
   // Product Details
   Future<ProductsDto> getProductById(int id) async {
-    final response = await _dio.get(
-      ApiEndpoints.productDetails(id),
-    );
+    final response = await _dio.get(ApiEndpoints.productDetails(id));
 
-    return ProductsDto.fromJson(
-      response.data as Map<String, dynamic>,
-    );
+    return ProductsDto.fromJson(response.data as Map<String, dynamic>);
   }
 
   // Search Products

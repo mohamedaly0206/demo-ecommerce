@@ -5,6 +5,7 @@ import 'package:demo_ecommerce/features/profile/domain/use_cases/check_auth_stat
 import 'package:demo_ecommerce/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../core/theme/theme.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -48,18 +49,14 @@ class _SplashScreenState extends State<SplashScreen> {
             const SizedBox(height: 24),
             Text(
               AppStrings.appName,
-              style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                    fontSize: 40,
-                    color: AppTheme.primary,
-                  ),
+              style: Theme.of(context).textTheme.displayLarge
+                  ?.copyWith(fontSize: 40, color: AppTheme.primary),
             ),
             const SizedBox(height: 8),
             Text(
               AppStrings.splashSubtitle,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: 16,
-                    color: Colors.grey.shade600,
-                  ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(fontSize: 16, color: Colors.grey.shade600),
             ),
             const SizedBox(height: 48),
             CircularProgressIndicator(color: AppTheme.primary),

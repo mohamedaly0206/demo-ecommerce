@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/theme/theme.dart';
 import '../../../../core/values/app_strings.dart';
 
@@ -7,11 +8,7 @@ class SortOption {
   final String? sortBy;
   final String? order;
 
-  const SortOption({
-    required this.label,
-    this.sortBy,
-    this.order,
-  });
+  const SortOption({required this.label, this.sortBy, this.order});
 
   bool matches(String? currentSortBy, String? currentOrder) =>
       sortBy == currentSortBy && order == currentOrder;
@@ -31,26 +28,14 @@ class SortBottomSheet extends StatelessWidget {
 
   static const List<SortOption> _options = [
     SortOption(label: AppStrings.defaultSort),
-    SortOption(
-      label: AppStrings.priceLowToHigh,
-      sortBy: 'price',
-      order: 'asc',
-    ),
+    SortOption(label: AppStrings.priceLowToHigh, sortBy: 'price', order: 'asc'),
     SortOption(
       label: AppStrings.priceHighToLow,
       sortBy: 'price',
       order: 'desc',
     ),
-    SortOption(
-      label: AppStrings.topRated,
-      sortBy: 'rating',
-      order: 'desc',
-    ),
-    SortOption(
-      label: AppStrings.nameAZ,
-      sortBy: 'title',
-      order: 'asc',
-    ),
+    SortOption(label: AppStrings.topRated, sortBy: 'rating', order: 'desc'),
+    SortOption(label: AppStrings.nameAZ, sortBy: 'title', order: 'asc'),
   ];
 
   @override
@@ -75,9 +60,8 @@ class SortBottomSheet extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               AppStrings.sortBy,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
             ..._options.map((option) {
@@ -87,8 +71,9 @@ class SortBottomSheet extends StatelessWidget {
                 title: Text(
                   option.label,
                   style: TextStyle(
-                    fontWeight:
-                        isSelected ? FontWeight.bold : FontWeight.normal,
+                    fontWeight: isSelected
+                        ? FontWeight.bold
+                        : FontWeight.normal,
                     color: isSelected ? AppTheme.primary : AppTheme.textPrimary,
                   ),
                 ),

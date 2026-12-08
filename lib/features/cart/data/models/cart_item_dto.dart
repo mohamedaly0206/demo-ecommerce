@@ -9,14 +9,12 @@ class CartItemDto {
   final String imageUrl;
   final int quantity;
 
-
   CartItemDto({
     required this.productId,
     required this.title,
     required this.price,
     required this.imageUrl,
     required this.quantity,
-
   });
 
   String get id => '$productId';
@@ -28,7 +26,6 @@ class CartItemDto {
       price: (json['price'] as num?)?.toDouble() ?? 0.0,
       imageUrl: json['imageUrl'] as String? ?? '',
       quantity: json['quantity'] as int? ?? 1,
-      
     );
   }
 
@@ -49,7 +46,6 @@ class CartItemDto {
       price: price,
       imageUrl: imageUrl,
       quantity: quantity,
-    
     );
   }
 
@@ -60,7 +56,6 @@ class CartItemDto {
       price: entity.price,
       imageUrl: entity.imageUrl,
       quantity: entity.quantity,
-    
     );
   }
 }

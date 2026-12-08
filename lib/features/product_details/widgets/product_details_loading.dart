@@ -5,10 +5,7 @@ import '../../../core/theme/theme.dart';
 class ProductDetailsLoading extends StatelessWidget {
   final VoidCallback onBack;
 
-  const ProductDetailsLoading({
-    super.key,
-    required this.onBack,
-  });
+  const ProductDetailsLoading({super.key, required this.onBack});
 
   @override
   Widget build(BuildContext context) {

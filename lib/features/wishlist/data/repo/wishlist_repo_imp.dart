@@ -1,4 +1,5 @@
 import 'package:injectable/injectable.dart';
+
 import '../../../../config/base_response/base_response.dart';
 import '../../../../core/errors/failures.dart';
 import '../../domain/entities/wishlist_item_entity.dart';

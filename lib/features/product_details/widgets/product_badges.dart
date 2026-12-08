@@ -7,10 +7,7 @@ import '../../home/domain/entities/product_entity.dart';
 class ProductBadges extends StatelessWidget {
   final ProductEntity product;
 
-  const ProductBadges({
-    super.key,
-    required this.product,
-  });
+  const ProductBadges({super.key, required this.product});
 
   @override
   Widget build(BuildContext context) {
@@ -27,10 +24,7 @@ class ProductBadges extends StatelessWidget {
           Chip(
             label: Text(
               product.brand!,
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-              ),
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
             ),
             backgroundColor: AppTheme.background,
             visualDensity: VisualDensity.compact,
@@ -66,8 +60,9 @@ class ProductBadges extends StatelessWidget {
             ),
           ),
         _Badge(
-          backgroundColor:
-              (inStock ? Colors.green : Colors.red).withValues(alpha: 0.12),
+          backgroundColor: (inStock ? Colors.green : Colors.red).withValues(
+            alpha: 0.12,
+          ),
           child: Text(
             inStock
                 ? '${AppStrings.inStock} (${product.stock})'
@@ -88,10 +83,7 @@ class _Badge extends StatelessWidget {
   final Color backgroundColor;
   final Widget child;
 
-  const _Badge({
-    required this.backgroundColor,
-    required this.child,
-  });
+  const _Badge({required this.backgroundColor, required this.child});
 
   @override
   Widget build(BuildContext context) {

@@ -7,14 +7,12 @@ class CartItemEntity extends Equatable {
   final String imageUrl;
   final int quantity;
 
-
   const CartItemEntity({
     required this.productId,
     required this.title,
     required this.price,
     required this.imageUrl,
     this.quantity = 1,
-  
   });
 
   String get id => '$productId';
@@ -36,17 +34,9 @@ class CartItemEntity extends Equatable {
       price: price ?? this.price,
       imageUrl: imageUrl ?? this.imageUrl,
       quantity: quantity ?? this.quantity,
-    
     );
   }
 
   @override
-  List<Object?> get props => [
-    productId,
-    title,
-    price,
-    imageUrl,
-    quantity,
-   
-  ];
+  List<Object?> get props => [productId, title, price, imageUrl, quantity];
 }

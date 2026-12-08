@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+
 import '../../../../config/base_state/base_state.dart';
 import '../../domain/entities/user_entity.dart';
 

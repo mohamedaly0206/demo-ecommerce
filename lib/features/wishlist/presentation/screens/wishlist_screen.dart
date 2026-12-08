@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../core/routes/app_routes.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/values/app_strings.dart';
@@ -22,7 +23,9 @@ class WishlistScreen extends StatelessWidget {
           selector: (state) => state.itemCount,
           builder: (context, count) {
             return Text(
-              count > 0 ? '${AppStrings.wishlist} ($count)' : AppStrings.wishlist,
+              count > 0
+                  ? '${AppStrings.wishlist} ($count)'
+                  : AppStrings.wishlist,
               style: const TextStyle(fontWeight: FontWeight.bold),
             );
           },
@@ -34,7 +37,10 @@ class WishlistScreen extends StatelessWidget {
             builder: (context, isEmpty) {
               if (isEmpty) return const SizedBox.shrink();
               return IconButton(
-                icon: const Icon(Icons.delete_sweep_outlined, color: Colors.red),
+                icon: const Icon(
+                  Icons.delete_sweep_outlined,
+                  color: Colors.red,
+                ),
                 tooltip: AppStrings.clearWishlist,
                 onPressed: () => _showClearWishlistDialog(context),
               );
@@ -250,9 +256,9 @@ class _WishlistItemCard extends StatelessWidget {
                             ),
                             visualDensity: VisualDensity.compact,
                             onPressed: () {
-                              context
-                                  .read<WishlistCubit>()
-                                  .removeFromWishlist(item.id);
+                              context.read<WishlistCubit>().removeFromWishlist(
+                                item.id,
+                              );
                             },
                           ),
                           IconButton(
@@ -263,14 +269,14 @@ class _WishlistItemCard extends StatelessWidget {
                             visualDensity: VisualDensity.compact,
                             onPressed: () {
                               context.read<CartCubit>().addToCart(
-                                    CartItemEntity(
-                                      productId: item.id,
-                                      title: item.title,
-                                      price: item.price,
-                                      imageUrl: item.imageUrl,
-                                      quantity: 1,
-                                    ),
-                                  );
+                                CartItemEntity(
+                                  productId: item.id,
+                                  title: item.title,
+                                  price: item.price,
+                                  imageUrl: item.imageUrl,
+                                  quantity: 1,
+                                ),
+                              );
                             },
                           ),
                         ],

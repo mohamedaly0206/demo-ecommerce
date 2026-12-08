@@ -18,12 +18,7 @@ class ReviewDto {
   @JsonKey(name: 'reviewerName')
   final String? reviewerName;
 
-  const ReviewDto({
-    this.rating,
-    this.comment,
-    this.date,
-    this.reviewerName,
-  });
+  const ReviewDto({this.rating, this.comment, this.date, this.reviewerName});
 
   factory ReviewDto.fromJson(Map<String, dynamic> json) =>
       _$ReviewDtoFromJson(json);
@@ -107,10 +102,7 @@ class ProductsDto {
       description: description,
       category: category == null
           ? null
-          : CategoryEntity(
-              slug: category,
-              name: category,
-            ),
+          : CategoryEntity(slug: category, name: category),
       images: images ?? (thumbnail != null ? [thumbnail!] : []),
       thumbnail: thumbnail,
       rating: rating,

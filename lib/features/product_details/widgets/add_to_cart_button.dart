@@ -11,10 +11,7 @@ import '../../home/domain/entities/product_entity.dart';
 class AddToCartButton extends StatelessWidget {
   final ProductEntity product;
 
-  const AddToCartButton({
-    super.key,
-    required this.product,
-  });
+  const AddToCartButton({super.key, required this.product});
 
   @override
   Widget build(BuildContext context) {
@@ -35,9 +32,7 @@ class AddToCartButton extends StatelessWidget {
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-              '${product.title ?? ''} ${AppStrings.addedToCart}',
-            ),
+            content: Text('${product.title ?? ''} ${AppStrings.addedToCart}'),
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),

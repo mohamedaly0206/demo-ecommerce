@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../../core/theme/theme.dart';
 import '../../../profile/presentation/cubit/profile_cubit.dart';
 import '../../../profile/presentation/cubit/profile_state.dart';
@@ -25,10 +26,7 @@ class HomeHeader extends StatelessWidget {
               ),
             ],
           ),
-          child: const Icon(
-            Icons.menu,
-            color: AppTheme.primary,
-          ),
+          child: const Icon(Icons.menu, color: AppTheme.primary),
         ),
         BlocSelector<ProfileCubit, ProfileState, String?>(
           selector: (state) => state.userState.data?.image,

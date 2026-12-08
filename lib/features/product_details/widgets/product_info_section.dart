@@ -10,10 +10,7 @@ import 'product_reviews_section.dart';
 class ProductInfoSection extends StatelessWidget {
   final ProductEntity product;
 
-  const ProductInfoSection({
-    super.key,
-    required this.product,
-  });
+  const ProductInfoSection({super.key, required this.product});
 
   @override
   Widget build(BuildContext context) {
