@@ -4,6 +4,7 @@ import 'package:demo_ecommerce/core/values/app_strings.dart';
 import 'package:demo_ecommerce/features/auth/login/domain/entities/request/sign_in_data_request_entity.dart';
 import 'package:demo_ecommerce/features/auth/login/presentation/cubit/sign_in_cubit.dart';
 import 'package:demo_ecommerce/features/auth/login/presentation/cubit/sign_in_state.dart';
+import 'package:demo_ecommerce/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -94,6 +95,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 BlocConsumer<SignInCubit, SignInState>(
                   listener: (context, state) {
                     if (state.signInState.data != null) {
+                      context.read<ProfileCubit>().getCurrentUser();
                       context.go(AppRoutes.mainNavigationScreen);
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(content: Text(AppStrings.loginSuccess)),

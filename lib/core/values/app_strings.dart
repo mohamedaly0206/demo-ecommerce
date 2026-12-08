@@ -22,6 +22,7 @@ abstract class AppStrings {
   static const String authorization = 'Authorization';
   static const String bearer = 'Bearer';
   static const String token = 'token';
+  static const String refreshToken = 'refreshToken';
 
   //splash
   static const String splashSubtitle = 'Your Ultimate E-Commerce App';

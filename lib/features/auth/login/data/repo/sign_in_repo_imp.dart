@@ -27,8 +27,15 @@ class SignInRepoImp implements SignInRepoContract {
     switch (response) {
       case SuccessBaseResponse<SignInResponseDto> successResponse:
         final token = response.data.accessToken;
-        if (token != null) {
+        if (token != null && token.isNotEmpty) {
           await _securityStorage.setSecuredString(AppStrings.token, token);
+        }
+        final refreshToken = response.data.refreshToken;
+        if (refreshToken != null && refreshToken.isNotEmpty) {
+          await _securityStorage.setSecuredString(
+            AppStrings.refreshToken,
+            refreshToken,
+          );
         }
         return SuccessBaseResponse<SignInResponseEntity>(
           data: successResponse.data.toDomain(),

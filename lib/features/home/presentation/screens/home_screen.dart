@@ -2,9 +2,10 @@ import 'package:demo_ecommerce/config/di/di.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/dummy_data.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/values/app_strings.dart';
+import '../../../profile/presentation/cubit/profile_cubit.dart';
+import '../../../profile/presentation/cubit/profile_state.dart';
 import '../../domain/entities/category_entity.dart';
 import '../../domain/entities/product_entity.dart';
 import '../cubit/home_cubit.dart';
@@ -135,11 +136,26 @@ class _HomeScreenContentState extends State<_HomeScreenContent> {
                                   color: AppTheme.primary,
                                 ),
                               ),
-                              CircleAvatar(
-                                radius: 24,
-                                backgroundImage: NetworkImage(
-                                  dummyUser.profilePictureUrl,
-                                ),
+                              BlocBuilder<ProfileCubit, ProfileState>(
+                                builder: (context, profileState) {
+                                  final imageUrl =
+                                      profileState.userState.data?.image;
+                                  return CircleAvatar(
+                                    radius: 24,
+                                    backgroundColor:
+                                        AppTheme.primary.withValues(alpha: 0.1),
+                                    backgroundImage:
+                                        imageUrl != null && imageUrl.isNotEmpty
+                                            ? NetworkImage(imageUrl)
+                                            : null,
+                                    child: imageUrl == null || imageUrl.isEmpty
+                                        ? const Icon(
+                                            Icons.person,
+                                            color: AppTheme.primary,
+                                          )
+                                        : null,
+                                  );
+                                },
                               ),
                             ],
                           ),

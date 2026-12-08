@@ -7,7 +7,7 @@ import '../../cart/presentation/cubit/cart_cubit.dart';
 import '../../cart/presentation/cubit/cart_state.dart';
 import '../../cart/presentation/screens/cart_screen.dart';
 import '../../home/presentation/screens/home_screen.dart';
-import '../../profile/screens/profile_screen.dart';
+import '../../profile/presentation/screens/profile_screen.dart';
 
 class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});
