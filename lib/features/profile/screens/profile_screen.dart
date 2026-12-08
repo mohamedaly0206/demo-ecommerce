@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../core/dummy_data.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/theme.dart';
@@ -35,7 +36,6 @@ class ProfileScreen extends StatelessWidget {
                     radius: 56,
                     backgroundImage: NetworkImage(dummyUser.profilePictureUrl),
                     backgroundColor: Colors.transparent,
-                    
                   ),
                 ),
                 Container(

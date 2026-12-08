@@ -23,13 +23,13 @@ class SignInResponseEntity extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        username,
-        email,
-        firstName,
-        lastName,
-        image,
-        accessToken,
-        refreshToken,
-      ];
+    id,
+    username,
+    email,
+    firstName,
+    lastName,
+    image,
+    accessToken,
+    refreshToken,
+  ];
 }

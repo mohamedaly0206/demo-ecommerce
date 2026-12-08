@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+
 import '../../../../config/base_state/base_state.dart';
 import '../../domain/entities/cart_item_entity.dart';
 
@@ -22,10 +23,7 @@ class CartState extends Equatable {
     BaseState<List<CartItemEntity>>? cartState,
     String? message,
   }) {
-    return CartState(
-      cartState: cartState ?? this.cartState,
-      message: message,
-    );
+    return CartState(cartState: cartState ?? this.cartState, message: message);
   }
 
   @override

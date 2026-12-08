@@ -146,16 +146,14 @@ class _HomeScreenContentState extends State<_HomeScreenContent> {
                           const SizedBox(height: 32),
                           Text(
                             AppStrings.explore,
-                            style: Theme.of(
-                              context,
-                            ).textTheme.displayLarge?.copyWith(fontSize: 36),
+                            style: Theme.of(context).textTheme.displayLarge
+                                ?.copyWith(fontSize: 36),
                           ),
                           const SizedBox(height: 8),
                           Text(
                             AppStrings.bestTrendyCollection,
-                            style: Theme.of(
-                              context,
-                            ).textTheme.bodyMedium?.copyWith(fontSize: 18),
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(fontSize: 18),
                           ),
                           const SizedBox(height: 32),
                           Container(

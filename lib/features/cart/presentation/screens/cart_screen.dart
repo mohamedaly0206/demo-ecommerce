@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../../core/theme/theme.dart';
 import '../../../../core/values/app_strings.dart';
 import '../../../../core/widgets/primary_button.dart';
@@ -30,7 +31,10 @@ class CartScreen extends StatelessWidget {
             builder: (context, state) {
               if (state.isEmpty) return const SizedBox.shrink();
               return IconButton(
-                icon: const Icon(Icons.delete_sweep_outlined, color: Colors.red),
+                icon: const Icon(
+                  Icons.delete_sweep_outlined,
+                  color: Colors.red,
+                ),
                 tooltip: AppStrings.clearCart,
                 onPressed: () => _showClearCartDialog(context),
               );
@@ -127,10 +131,7 @@ class CartScreen extends StatelessWidget {
             const SizedBox(height: 24),
             const Text(
               AppStrings.emptyCartTitle,
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 10),
             Text(
@@ -172,10 +173,7 @@ class CartScreen extends StatelessWidget {
               children: [
                 Text(
                   AppStrings.subtotal,
-                  style: TextStyle(
-                    color: Colors.grey.shade600,
-                    fontSize: 16,
-                  ),
+                  style: TextStyle(color: Colors.grey.shade600, fontSize: 16),
                 ),
                 Text(
                   '\$${state.subtotal.toStringAsFixed(2)}',
@@ -192,10 +190,7 @@ class CartScreen extends StatelessWidget {
               children: [
                 Text(
                   AppStrings.tax,
-                  style: TextStyle(
-                    color: Colors.grey.shade600,
-                    fontSize: 16,
-                  ),
+                  style: TextStyle(color: Colors.grey.shade600, fontSize: 16),
                 ),
                 Text(
                   '\$${state.tax.toStringAsFixed(2)}',
@@ -215,10 +210,7 @@ class CartScreen extends StatelessWidget {
               children: [
                 const Text(
                   AppStrings.total,
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
                 Text(
                   '\$${state.total.toStringAsFixed(2)}',
@@ -259,9 +251,7 @@ class CartScreen extends StatelessWidget {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text(AppStrings.clearCart),
-        content: const Text(
-          AppStrings.clearCartConfirmation,
-        ),
+        content: const Text(AppStrings.clearCartConfirmation),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),

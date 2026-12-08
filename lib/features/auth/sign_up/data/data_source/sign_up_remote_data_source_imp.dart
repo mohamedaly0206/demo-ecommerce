@@ -6,7 +6,6 @@ import 'package:demo_ecommerce/features/auth/sign_up/data/models/request/sign_up
 import 'package:demo_ecommerce/features/auth/sign_up/data/models/response/sign_up_response.dart';
 import 'package:injectable/injectable.dart';
 
-
 @Injectable(as: SignUpRemoteDataSourceContract)
 class SignUpRemoteDataSourceImp implements SignUpRemoteDataSourceContract {
   final SignUpApiClient _signUpApiClient;

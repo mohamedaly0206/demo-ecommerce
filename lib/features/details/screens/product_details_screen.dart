@@ -52,8 +52,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     _selectedColor = product.colors.isNotEmpty
         ? product.colors.first
         : Colors.black;
-    _selectedSize =
-        product.sizes.isNotEmpty ? product.sizes.first : AppStrings.oneSize;
+    _selectedSize = product.sizes.isNotEmpty
+        ? product.sizes.first
+        : AppStrings.oneSize;
   }
 
   Future<void> _loadProduct(String id) async {
@@ -101,8 +102,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         });
     }
   }
-
- 
 
   void _handleBackNavigation() {
     if (context.canPop()) {
@@ -197,7 +196,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               onPressed: _handleBackNavigation,
             ),
             actions: [
-             
               IconButton(
                 icon: Container(
                   padding: const EdgeInsets.all(8),
@@ -269,24 +267,20 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     const SizedBox(height: 24),
                     Text(
                       AppStrings.description,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: Theme.of(context).textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       product.description,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        height: 1.6,
-                        fontSize: 16,
-                      ),
+                      style: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(height: 1.6, fontSize: 16),
                     ),
                     const SizedBox(height: 24),
                     Text(
                       AppStrings.selectColor,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: Theme.of(context).textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 12),
                     ColorSelector(
@@ -301,9 +295,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     const SizedBox(height: 24),
                     Text(
                       AppStrings.selectSize,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: Theme.of(context).textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 12),
                     SizeSelector(

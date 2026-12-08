@@ -51,10 +51,7 @@ class ProductsDto {
       description: description,
       category: category == null
           ? null
-          : CategoryEntity(
-              slug: category,
-              name: category,
-            ),
+          : CategoryEntity(slug: category, name: category),
       images: images ?? (thumbnail != null ? [thumbnail!] : []),
     );
   }

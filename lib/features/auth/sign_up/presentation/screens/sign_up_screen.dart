@@ -49,17 +49,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 const SizedBox(height: 32),
                 Text(
                   AppStrings.createAccount,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.displayLarge?.copyWith(fontSize: 32),
+                  style: Theme.of(context).textTheme.displayLarge
+                      ?.copyWith(fontSize: 32),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
                 Text(
                   AppStrings.signUpSubtitle,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium?.copyWith(fontSize: 16),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(fontSize: 16),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 48),
@@ -101,14 +99,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     if (state.signUpState.data != null) {
                       context.pop();
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(AppStrings.signUpSuccess),
-                        ),
+                        const SnackBar(content: Text(AppStrings.signUpSuccess)),
                       );
                     } else if (state.signUpState.errorMessage != null) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(state.signUpState.errorMessage!,
-                       ), backgroundColor: Colors.red,),
+                        SnackBar(
+                          content: Text(state.signUpState.errorMessage!),
+                          backgroundColor: Colors.red,
+                        ),
                       );
                     }
                   },
@@ -134,8 +132,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             password: passwordController.text.trim(),
                           );
                           await context.read<SignUpCubit>().signUp(
-                                signUpDataRequest: signUpDataRequest,
-                              );
+                            signUpDataRequest: signUpDataRequest,
+                          );
                         }
                       },
                     );

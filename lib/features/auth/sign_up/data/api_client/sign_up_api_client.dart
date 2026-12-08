@@ -5,7 +5,6 @@ import 'package:demo_ecommerce/features/auth/sign_up/data/models/response/sign_u
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
-
 @lazySingleton
 class SignUpApiClient {
   final Dio _dio;

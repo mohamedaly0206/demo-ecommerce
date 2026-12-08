@@ -5,7 +5,6 @@ import 'package:demo_ecommerce/features/auth/login/data/models/request/sign_in_d
 import 'package:demo_ecommerce/features/auth/login/data/models/response/sign_in_response_dto.dart';
 import 'package:injectable/injectable.dart';
 
-
 @lazySingleton
 class SignInApiClient {
   final Dio _dio;

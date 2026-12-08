@@ -1,4 +1,3 @@
-
 abstract class ApiEndpoints {
   ApiEndpoints._();
 
@@ -20,30 +19,24 @@ abstract class ApiEndpoints {
   // Products
   static const String products = '$baseUrl/products';
 
-  static String productDetails(int productId) =>
-      '$products/$productId';
+  static String productDetails(int productId) => '$products/$productId';
 
   static const String searchProducts = '$products/search';
 
   // Users
   static const String users = '$baseUrl/users';
 
-  static String userDetails(int userId) =>
-      '$users/$userId';
+  static String userDetails(int userId) => '$users/$userId';
 
-  static String updateUser(int userId) =>
-      '$users/$userId';
+  static String updateUser(int userId) => '$users/$userId';
 
   // Carts
   static const String carts = '$baseUrl/carts';
   static const String addCart = '$carts/add';
 
-  static String userCart(int userId) =>
-      '$carts/user/$userId';
+  static String userCart(int userId) => '$carts/user/$userId';
 
-  static String updateCart(int cartId) =>
-      '$carts/$cartId';
+  static String updateCart(int cartId) => '$carts/$cartId';
 
-  static String deleteCart(int cartId) =>
-      '$carts/$cartId';
+  static String deleteCart(int cartId) => '$carts/$cartId';
 }

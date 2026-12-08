@@ -1,12 +1,15 @@
 import 'package:demo_ecommerce/features/auth/login/domain/entities/response/sign_in_response_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
+
 import 'dart:convert';
 
 part 'sign_in_response_dto.g.dart';
 
-SignInResponseDto signInResponseDtoFromJson(String str) => SignInResponseDto.fromJson(json.decode(str));
+SignInResponseDto signInResponseDtoFromJson(String str) =>
+    SignInResponseDto.fromJson(json.decode(str));
 
-String signInResponseDtoToJson(SignInResponseDto data) => json.encode(data.toJson());
+String signInResponseDtoToJson(SignInResponseDto data) =>
+    json.encode(data.toJson());
 
 @JsonSerializable()
 class SignInResponseDto {

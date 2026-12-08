@@ -2,6 +2,7 @@ import 'package:demo_ecommerce/core/routes/app_routes.dart';
 import 'package:demo_ecommerce/core/values/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../core/theme/theme.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -19,7 +20,7 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _navigateToNext() async {
-    await Future.delayed(const Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 3));
     if (mounted) {
       context.go(AppRoutes.signInScreen);
     }
@@ -37,18 +38,14 @@ class _SplashScreenState extends State<SplashScreen> {
             const SizedBox(height: 24),
             Text(
               AppStrings.appName,
-              style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                fontSize: 40,
-                color: AppTheme.primary,
-              ),
+              style: Theme.of(context).textTheme.displayLarge
+                  ?.copyWith(fontSize: 40, color: AppTheme.primary),
             ),
             const SizedBox(height: 8),
             Text(
               AppStrings.splashSubtitle,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontSize: 16,
-                color: Colors.grey.shade600,
-              ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(fontSize: 16, color: Colors.grey.shade600),
             ),
             const SizedBox(height: 48),
             CircularProgressIndicator(color: AppTheme.primary),

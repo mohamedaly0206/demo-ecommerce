@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/theme/theme.dart';
 import '../../../../core/values/app_strings.dart';
 import '../../domain/entities/cart_item_entity.dart';
@@ -148,14 +149,9 @@ class CartItemCard extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          _buildQuantityButton(
-                            Icons.remove,
-                            onDecrement,
-                          ),
+                          _buildQuantityButton(Icons.remove, onDecrement),
                           Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
                             child: Text(
                               '${cartItem.quantity}',
                               style: const TextStyle(
@@ -164,10 +160,7 @@ class CartItemCard extends StatelessWidget {
                               ),
                             ),
                           ),
-                          _buildQuantityButton(
-                            Icons.add,
-                            onIncrement,
-                          ),
+                          _buildQuantityButton(Icons.add, onIncrement),
                         ],
                       ),
                     ),

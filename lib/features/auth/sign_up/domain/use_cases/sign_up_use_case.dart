@@ -4,7 +4,6 @@ import 'package:demo_ecommerce/features/auth/sign_up/domain/entities/response/si
 import 'package:demo_ecommerce/features/auth/sign_up/domain/repo/sign_up_repo_contract.dart';
 import 'package:injectable/injectable.dart';
 
-
 @injectable
 class SignUpUseCase {
   final SignUpRepoContract _signUpRepoContract;

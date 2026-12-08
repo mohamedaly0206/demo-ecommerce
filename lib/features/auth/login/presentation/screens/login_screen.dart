@@ -7,6 +7,7 @@ import 'package:demo_ecommerce/features/auth/login/presentation/cubit/sign_in_st
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../../core/widgets/custom_text_field.dart';
 import '../../../../../core/widgets/primary_button.dart';
 import '../../../../../core/theme/theme.dart';
@@ -47,17 +48,15 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 32),
                 Text(
                   AppStrings.welcomeBack,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.displayLarge?.copyWith(fontSize: 32),
+                  style: Theme.of(context).textTheme.displayLarge
+                      ?.copyWith(fontSize: 32),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
                 Text(
                   AppStrings.loginSubtitle,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium?.copyWith(fontSize: 16),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(fontSize: 16),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 64),
@@ -97,9 +96,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     if (state.signInState.data != null) {
                       context.go(AppRoutes.mainNavigationScreen);
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(AppStrings.loginSuccess),
-                        ),
+                        const SnackBar(content: Text(AppStrings.loginSuccess)),
                       );
                     } else if (state.signInState.errorMessage != null) {
                       ScaffoldMessenger.of(context).showSnackBar(

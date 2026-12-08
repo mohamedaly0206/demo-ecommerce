@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../config/di/di.dart';
 import '../../core/dummy_data.dart';
 import '../../core/routes/app_routes.dart';
@@ -43,10 +44,8 @@ abstract class AppRouters {
       ),
       GoRoute(
         path: AppRoutes.mainNavigationScreen,
-        pageBuilder: (context, state) => _fadeRoute(
-          state: state,
-          child: const MainNavigationScreen(),
-        ),
+        pageBuilder: (context, state) =>
+            _fadeRoute(state: state, child: const MainNavigationScreen()),
       ),
       GoRoute(
         path: AppRoutes.productDetails,
@@ -55,10 +54,7 @@ abstract class AppRouters {
           final product = state.extra as Product?;
           return _fadeRoute(
             state: state,
-            child: ProductDetailsScreen(
-              productId: productId,
-              product: product,
-            ),
+            child: ProductDetailsScreen(productId: productId, product: product),
           );
         },
       ),
@@ -90,10 +86,7 @@ abstract class AppRouters {
       child: child,
       transitionDuration: const Duration(milliseconds: 400),
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        return FadeTransition(
-          opacity: animation,
-          child: child,
-        );
+        return FadeTransition(opacity: animation, child: child);
       },
     );
   }

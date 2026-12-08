@@ -14,11 +14,7 @@ class CategoryDto {
   @JsonKey(name: 'url')
   final String? url;
 
-  const CategoryDto({
-    this.slug,
-    this.name,
-    this.url,
-  });
+  const CategoryDto({this.slug, this.name, this.url});
 
   factory CategoryDto.fromJson(Map<String, dynamic> json) =>
       _$CategoryDtoFromJson(json);
@@ -26,9 +22,6 @@ class CategoryDto {
   Map<String, dynamic> toJson() => _$CategoryDtoToJson(this);
 
   CategoryEntity toDomain() {
-    return CategoryEntity(
-      slug: slug,
-      name: name,
-    );
+    return CategoryEntity(slug: slug, name: name);
   }
 }

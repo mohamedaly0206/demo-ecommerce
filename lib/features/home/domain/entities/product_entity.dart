@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+
 import 'category_entity.dart';
 
 class ProductEntity extends Equatable {
@@ -26,12 +27,5 @@ class ProductEntity extends Equatable {
   }
 
   @override
-  List<Object?> get props => [
-        id,
-        title,
-        price,
-        description,
-        category,
-        images,
-      ];
+  List<Object?> get props => [id, title, price, description, category, images];
 }

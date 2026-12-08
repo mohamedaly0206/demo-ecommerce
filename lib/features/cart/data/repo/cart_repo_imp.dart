@@ -1,4 +1,5 @@
 import 'package:injectable/injectable.dart';
+
 import '../../../../config/base_response/base_response.dart';
 import '../../domain/entities/cart_item_entity.dart';
 import '../../domain/repo/cart_repo_contract.dart';
@@ -15,9 +16,7 @@ class CartRepoImp implements CartRepoContract {
   Future<BaseResponse<List<CartItemEntity>>> getCart() async {
     try {
       final dtos = await _cartLocalDataSource.getCartItems();
-      return SuccessBaseResponse(
-        data: dtos.map((e) => e.toDomain()).toList(),
-      );
+      return SuccessBaseResponse(data: dtos.map((e) => e.toDomain()).toList());
     } catch (e) {
       return ErrorBaseResponse(errorMessage: e.toString());
     }
@@ -48,9 +47,7 @@ class CartRepoImp implements CartRepoContract {
       }
 
       final saved = await _cartLocalDataSource.saveCartItems(dtos);
-      return SuccessBaseResponse(
-        data: saved.map((e) => e.toDomain()).toList(),
-      );
+      return SuccessBaseResponse(data: saved.map((e) => e.toDomain()).toList());
     } catch (e) {
       return ErrorBaseResponse(errorMessage: e.toString());
     }
@@ -83,9 +80,7 @@ class CartRepoImp implements CartRepoContract {
       }
 
       final saved = await _cartLocalDataSource.saveCartItems(dtos);
-      return SuccessBaseResponse(
-        data: saved.map((e) => e.toDomain()).toList(),
-      );
+      return SuccessBaseResponse(data: saved.map((e) => e.toDomain()).toList());
     } catch (e) {
       return ErrorBaseResponse(errorMessage: e.toString());
     }
@@ -99,9 +94,7 @@ class CartRepoImp implements CartRepoContract {
       final dtos = await _cartLocalDataSource.getCartItems();
       dtos.removeWhere((e) => e.id == itemId);
       final saved = await _cartLocalDataSource.saveCartItems(dtos);
-      return SuccessBaseResponse(
-        data: saved.map((e) => e.toDomain()).toList(),
-      );
+      return SuccessBaseResponse(data: saved.map((e) => e.toDomain()).toList());
     } catch (e) {
       return ErrorBaseResponse(errorMessage: e.toString());
     }

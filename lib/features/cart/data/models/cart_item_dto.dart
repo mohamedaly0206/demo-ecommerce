@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import '../../domain/entities/cart_item_entity.dart';
 
 class CartItemDto {

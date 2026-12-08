@@ -7,7 +7,6 @@ import 'package:demo_ecommerce/features/auth/sign_up/presentation/cubit/sign_up_
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
-
 @injectable
 class SignUpCubit extends Cubit<SignUpState> {
   final SignUpUseCase _signUpUseCase;

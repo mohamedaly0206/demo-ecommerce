@@ -1,7 +1,7 @@
 import 'package:demo_ecommerce/features/auth/login/domain/entities/request/sign_in_data_request_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'dart:convert';
 
+import 'dart:convert';
 
 part 'sign_in_data_request_dto.g.dart';
 

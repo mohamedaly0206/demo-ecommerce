@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../core/dummy_data.dart';
 import '../../../../core/routes/app_routes.dart';
 import '../../../../core/theme/theme.dart';
@@ -57,8 +58,9 @@ class ProductCard extends StatelessWidget {
                   Hero(
                     tag: 'product-${product.id}',
                     child: ClipRRect(
-                      borderRadius:
-                          const BorderRadius.vertical(top: Radius.circular(24)),
+                      borderRadius: const BorderRadius.vertical(
+                        top: Radius.circular(24),
+                      ),
                       child: product.firstImage.isNotEmpty
                           ? Image.network(
                               product.firstImage,
@@ -67,14 +69,14 @@ class ProductCard extends StatelessWidget {
                               height: double.infinity,
                               errorBuilder: (context, error, stackTrace) =>
                                   Container(
-                                color: Colors.grey.shade100,
-                                alignment: Alignment.center,
-                                child: const Icon(
-                                  Icons.image_not_supported_outlined,
-                                  color: Colors.grey,
-                                  size: 32,
-                                ),
-                              ),
+                                    color: Colors.grey.shade100,
+                                    alignment: Alignment.center,
+                                    child: const Icon(
+                                      Icons.image_not_supported_outlined,
+                                      color: Colors.grey,
+                                      size: 32,
+                                    ),
+                                  ),
                             )
                           : Container(
                               color: Colors.grey.shade100,

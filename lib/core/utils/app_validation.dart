@@ -43,7 +43,10 @@ abstract class AppValidators {
     return null;
   }
 
-  static String? validateEmptyTextFormField(String? value,{required String fieldName}) {
+  static String? validateEmptyTextFormField(
+    String? value, {
+    required String fieldName,
+  }) {
     if (value == null || value.trim().isEmpty) {
       return '$fieldName is required';
     }
@@ -75,8 +78,6 @@ abstract class AppValidators {
     if (name.length < 3) {
       return '$fieldName must be at least 3 characters long';
     }
-
-  
 
     return null;
   }

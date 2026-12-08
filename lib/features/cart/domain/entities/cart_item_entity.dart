@@ -45,12 +45,12 @@ class CartItemEntity extends Equatable {
 
   @override
   List<Object?> get props => [
-        productId,
-        title,
-        price,
-        imageUrl,
-        quantity,
-        selectedSize,
-        selectedColor,
-      ];
+    productId,
+    title,
+    price,
+    imageUrl,
+    quantity,
+    selectedSize,
+    selectedColor,
+  ];
 }

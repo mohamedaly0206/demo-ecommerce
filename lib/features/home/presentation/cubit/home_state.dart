@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+
 import '../../../../config/base_state/base_state.dart';
 import '../../domain/entities/category_entity.dart';
 import '../../domain/entities/product_entity.dart';
@@ -45,11 +46,11 @@ class HomeState extends Equatable {
 
   @override
   List<Object?> get props => [
-        categoriesState,
-        productsState,
-        selectedCategoryIndex,
-        selectedCategorySlug,
-        isLoadingMore,
-        hasMoreProducts,
-      ];
+    categoriesState,
+    productsState,
+    selectedCategoryIndex,
+    selectedCategorySlug,
+    isLoadingMore,
+    hasMoreProducts,
+  ];
 }
