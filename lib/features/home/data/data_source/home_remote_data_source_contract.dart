@@ -8,10 +8,21 @@ abstract class HomeRemoteDataSourceContract {
     required String categorySlug,
     int? limit,
     int? skip,
+    String? sortBy,
+    String? order,
   });
   Future<BaseResponse<List<ProductsDto>>> getAllProducts({
     int? limit,
     int? skip,
+    String? sortBy,
+    String? order,
+  });
+  Future<BaseResponse<List<ProductsDto>>> searchProducts({
+    required String query,
+    int? limit,
+    int? skip,
+    String? sortBy,
+    String? order,
   });
   Future<BaseResponse<ProductsDto>> getProductById(int id);
 }

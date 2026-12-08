@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../core/dummy_data.dart';
 import '../../../../core/routes/app_routes.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../cart/domain/entities/cart_item_entity.dart';
 import '../../../cart/presentation/cubit/cart_cubit.dart';
+import '../../../wishlist/presentation/cubit/wishlist_cubit.dart';
+import '../../../wishlist/presentation/cubit/wishlist_state.dart';
 import '../../domain/entities/product_entity.dart';
 
 class ProductCard extends StatelessWidget {
@@ -16,23 +16,13 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final productId = product.id ?? 0;
+
     return GestureDetector(
       onTap: () {
-        final detailsProduct = Product(
-          id: (product.id ?? 0).toString(),
-          name: product.title ?? '',
-          description: product.description ?? '',
-          price: (product.price ?? 0).toDouble(),
-          imageUrl: product.firstImage.isNotEmpty
-              ? product.firstImage
-              : 'https://picsum.photos/seed/product/300/300',
-          colors: const [Colors.black, Colors.blueGrey, Colors.brown],
-          sizes: const ['S', 'M', 'L', 'XL'],
-        );
-
         context.push(
-          AppRoutes.productDetailsPath((product.id ?? 0).toString()),
-          extra: detailsProduct,
+          AppRoutes.productDetailsPath(productId.toString()),
+          extra: product,
         );
       },
       child: Container(
@@ -56,7 +46,7 @@ class ProductCard extends StatelessWidget {
               child: Stack(
                 children: [
                   Hero(
-                    tag: 'product-${product.id}',
+                    tag: 'product-$productId',
                     child: ClipRRect(
                       borderRadius: const BorderRadius.vertical(
                         top: Radius.circular(24),
@@ -67,16 +57,15 @@ class ProductCard extends StatelessWidget {
                               fit: BoxFit.cover,
                               width: double.infinity,
                               height: double.infinity,
-                              errorBuilder: (context, error, stackTrace) =>
-                                  Container(
-                                    color: Colors.grey.shade100,
-                                    alignment: Alignment.center,
-                                    child: const Icon(
-                                      Icons.image_not_supported_outlined,
-                                      color: Colors.grey,
-                                      size: 32,
-                                    ),
-                                  ),
+                              errorBuilder: (_, _, _) => Container(
+                                color: Colors.grey.shade100,
+                                alignment: Alignment.center,
+                                child: const Icon(
+                                  Icons.image_not_supported_outlined,
+                                  color: Colors.grey,
+                                  size: 32,
+                                ),
+                              ),
                             )
                           : Container(
                               color: Colors.grey.shade100,
@@ -92,17 +81,29 @@ class ProductCard extends StatelessWidget {
                   Positioned(
                     top: 12,
                     right: 12,
-                    child: Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.favorite_border,
-                        size: 18,
-                        color: AppTheme.accent,
-                      ),
+                    child: BlocSelector<WishlistCubit, WishlistState, bool>(
+                      selector: (state) => state.isFavorite(productId),
+                      builder: (context, isFavorite) {
+                        return GestureDetector(
+                          onTap: () => context
+                              .read<WishlistCubit>()
+                              .toggleWishlist(product),
+                          child: Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: const BoxDecoration(
+                              color: Colors.white,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              isFavorite
+                                  ? Icons.favorite
+                                  : Icons.favorite_border,
+                              size: 18,
+                              color: AppTheme.accent,
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ),
                 ],
@@ -141,12 +142,11 @@ class ProductCard extends StatelessWidget {
                         GestureDetector(
                           onTap: () {
                             final item = CartItemEntity(
-                              productId: product.id ?? 0,
+                              productId: productId,
                               title: product.title ?? '',
                               price: (product.price ?? 0).toDouble(),
                               imageUrl: product.firstImage,
                               quantity: 1,
-                              selectedSize: 'M',
                             );
                             context.read<CartCubit>().addToCart(item);
                           },

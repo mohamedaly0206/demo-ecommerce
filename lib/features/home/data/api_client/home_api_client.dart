@@ -27,10 +27,17 @@ class HomeApiClient {
     required String categorySlug,
     int? limit,
     int? skip,
+    String? sortBy,
+    String? order,
   }) async {
     final response = await _dio.get(
       ApiEndpoints.categoryProducts(categorySlug),
-      queryParameters: {'limit': ?limit, 'skip': ?skip},
+      queryParameters: {
+        'limit': ?limit,
+        'skip': ?skip,
+        'sortBy': ?sortBy,
+        'order': ?order,
+      },
     );
 
     final data = response.data['products'] as List<dynamic>;
@@ -41,10 +48,20 @@ class HomeApiClient {
   }
 
   // All Products
-  Future<List<ProductsDto>> getAllProducts({int? limit, int? skip}) async {
+  Future<List<ProductsDto>> getAllProducts({
+    int? limit,
+    int? skip,
+    String? sortBy,
+    String? order,
+  }) async {
     final response = await _dio.get(
       ApiEndpoints.products,
-      queryParameters: {'limit': ?limit, 'skip': ?skip},
+      queryParameters: {
+        'limit': ?limit,
+        'skip': ?skip,
+        'sortBy': ?sortBy,
+        'order': ?order,
+      },
     );
 
     final data = response.data['products'] as List<dynamic>;
@@ -56,9 +73,13 @@ class HomeApiClient {
 
   // Product Details
   Future<ProductsDto> getProductById(int id) async {
-    final response = await _dio.get(ApiEndpoints.productDetails(id));
+    final response = await _dio.get(
+      ApiEndpoints.productDetails(id),
+    );
 
-    return ProductsDto.fromJson(response.data as Map<String, dynamic>);
+    return ProductsDto.fromJson(
+      response.data as Map<String, dynamic>,
+    );
   }
 
   // Search Products
@@ -66,10 +87,18 @@ class HomeApiClient {
     required String query,
     int? limit,
     int? skip,
+    String? sortBy,
+    String? order,
   }) async {
     final response = await _dio.get(
       ApiEndpoints.searchProducts,
-      queryParameters: {'q': query, 'limit': ?limit, 'skip': ?skip},
+      queryParameters: {
+        'q': query,
+        'limit': ?limit,
+        'skip': ?skip,
+        'sortBy': ?sortBy,
+        'order': ?order,
+      },
     );
 
     final data = response.data['products'] as List<dynamic>;

@@ -6,8 +6,7 @@ class CartItemEntity extends Equatable {
   final double price;
   final String imageUrl;
   final int quantity;
-  final String selectedSize;
-  final int? selectedColor;
+
 
   const CartItemEntity({
     required this.productId,
@@ -15,11 +14,10 @@ class CartItemEntity extends Equatable {
     required this.price,
     required this.imageUrl,
     this.quantity = 1,
-    this.selectedSize = 'M',
-    this.selectedColor,
+  
   });
 
-  String get id => '$productId-$selectedSize-${selectedColor ?? 0}';
+  String get id => '$productId';
 
   double get totalPrice => price * quantity;
 
@@ -38,8 +36,7 @@ class CartItemEntity extends Equatable {
       price: price ?? this.price,
       imageUrl: imageUrl ?? this.imageUrl,
       quantity: quantity ?? this.quantity,
-      selectedSize: selectedSize ?? this.selectedSize,
-      selectedColor: selectedColor ?? this.selectedColor,
+    
     );
   }
 
@@ -50,7 +47,6 @@ class CartItemEntity extends Equatable {
     price,
     imageUrl,
     quantity,
-    selectedSize,
-    selectedColor,
+   
   ];
 }

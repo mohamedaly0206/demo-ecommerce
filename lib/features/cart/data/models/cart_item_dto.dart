@@ -8,8 +8,7 @@ class CartItemDto {
   final double price;
   final String imageUrl;
   final int quantity;
-  final String selectedSize;
-  final int? selectedColor;
+
 
   CartItemDto({
     required this.productId,
@@ -17,11 +16,10 @@ class CartItemDto {
     required this.price,
     required this.imageUrl,
     required this.quantity,
-    required this.selectedSize,
-    this.selectedColor,
+
   });
 
-  String get id => '$productId-$selectedSize-${selectedColor ?? 0}';
+  String get id => '$productId';
 
   factory CartItemDto.fromJson(Map<String, dynamic> json) {
     return CartItemDto(
@@ -30,8 +28,7 @@ class CartItemDto {
       price: (json['price'] as num?)?.toDouble() ?? 0.0,
       imageUrl: json['imageUrl'] as String? ?? '',
       quantity: json['quantity'] as int? ?? 1,
-      selectedSize: json['selectedSize'] as String? ?? 'M',
-      selectedColor: json['selectedColor'] as int?,
+      
     );
   }
 
@@ -42,8 +39,6 @@ class CartItemDto {
       'price': price,
       'imageUrl': imageUrl,
       'quantity': quantity,
-      'selectedSize': selectedSize,
-      'selectedColor': selectedColor,
     };
   }
 
@@ -54,8 +49,7 @@ class CartItemDto {
       price: price,
       imageUrl: imageUrl,
       quantity: quantity,
-      selectedSize: selectedSize,
-      selectedColor: selectedColor,
+    
     );
   }
 
@@ -66,8 +60,7 @@ class CartItemDto {
       price: entity.price,
       imageUrl: entity.imageUrl,
       quantity: entity.quantity,
-      selectedSize: entity.selectedSize,
-      selectedColor: entity.selectedColor,
+    
     );
   }
 }

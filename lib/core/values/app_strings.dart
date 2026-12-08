@@ -62,6 +62,12 @@ abstract class AppStrings {
   static const String retry = 'Retry';
   static const String all = 'All';
   static const String addedToCart = 'added to cart';
+  static const String sortBy = 'Sort By';
+  static const String defaultSort = 'Default';
+  static const String priceLowToHigh = 'Price: Low to High';
+  static const String priceHighToLow = 'Price: High to Low';
+  static const String topRated = 'Top Rated';
+  static const String nameAZ = 'Name: A to Z';
 
   // navigation
   static const String home = 'Home';
@@ -98,6 +104,22 @@ abstract class AppStrings {
   static const String selectColor = 'Select Color';
   static const String selectSize = 'Select Size';
   static const String addToCart = 'Add to Cart';
+  static const String inStock = 'In Stock';
+  static const String outOfStock = 'Out of Stock';
+  static const String off = 'OFF';
+  static const String reviews = 'Reviews';
+  static const String noReviewsYet = 'No reviews yet';
+
+  // wishlist
+  static const String addedToWishlist = 'Added to wishlist';
+  static const String removedFromWishlist = 'Removed from wishlist';
+  static const String wishlistCleared = 'Wishlist cleared';
+  static const String clearWishlist = 'Clear Wishlist';
+  static const String clearWishlistConfirmation =
+      'Are you sure you want to remove all items from your wishlist?';
+  static const String emptyWishlistTitle = 'Your Wishlist is Empty';
+  static const String emptyWishlistSubtitle =
+      'Tap the heart icon on any product to save it here for later.';
 
   // profile
   static const String myOrders = 'My Orders';

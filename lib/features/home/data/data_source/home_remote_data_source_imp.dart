@@ -1,5 +1,4 @@
 import 'package:injectable/injectable.dart';
-
 import '../../../../config/base_response/base_response.dart';
 import '../../../../core/errors/failures.dart';
 import '../api_client/home_api_client.dart';
@@ -13,16 +12,20 @@ class HomeRemoteDataSourceImp implements HomeRemoteDataSourceContract {
 
   HomeRemoteDataSourceImp(this._homeApiClient);
 
-  @override
-  Future<BaseResponse<List<CategoryDto>>> getCategories() async {
+  Future<BaseResponse<T>> _safeApiCall<T>(Future<T> Function() call) async {
     try {
-      final response = await _homeApiClient.getCategories();
-      return SuccessBaseResponse<List<CategoryDto>>(data: response);
+      final response = await call();
+      return SuccessBaseResponse<T>(data: response);
     } catch (e) {
-      return ErrorBaseResponse<List<CategoryDto>>(
+      return ErrorBaseResponse<T>(
         errorMessage: ServerFailure.failureHandler(e).errorMessage,
       );
     }
+  }
+
+  @override
+  Future<BaseResponse<List<CategoryDto>>> getCategories() {
+    return _safeApiCall(() => _homeApiClient.getCategories());
   }
 
   @override
@@ -30,48 +33,58 @@ class HomeRemoteDataSourceImp implements HomeRemoteDataSourceContract {
     required String categorySlug,
     int? limit,
     int? skip,
-  }) async {
-    try {
-      final response = await _homeApiClient.getProductsByCategory(
+    String? sortBy,
+    String? order,
+  }) {
+    return _safeApiCall(
+      () => _homeApiClient.getProductsByCategory(
         categorySlug: categorySlug,
         limit: limit,
         skip: skip,
-      );
-      return SuccessBaseResponse<List<ProductsDto>>(data: response);
-    } catch (e) {
-      return ErrorBaseResponse<List<ProductsDto>>(
-        errorMessage: ServerFailure.failureHandler(e).errorMessage,
-      );
-    }
+        sortBy: sortBy,
+        order: order,
+      ),
+    );
   }
 
   @override
   Future<BaseResponse<List<ProductsDto>>> getAllProducts({
     int? limit,
     int? skip,
-  }) async {
-    try {
-      final response = await _homeApiClient.getAllProducts(
+    String? sortBy,
+    String? order,
+  }) {
+    return _safeApiCall(
+      () => _homeApiClient.getAllProducts(
         limit: limit,
         skip: skip,
-      );
-      return SuccessBaseResponse<List<ProductsDto>>(data: response);
-    } catch (e) {
-      return ErrorBaseResponse<List<ProductsDto>>(
-        errorMessage: ServerFailure.failureHandler(e).errorMessage,
-      );
-    }
+        sortBy: sortBy,
+        order: order,
+      ),
+    );
   }
 
   @override
-  Future<BaseResponse<ProductsDto>> getProductById(int id) async {
-    try {
-      final response = await _homeApiClient.getProductById(id);
-      return SuccessBaseResponse<ProductsDto>(data: response);
-    } catch (e) {
-      return ErrorBaseResponse<ProductsDto>(
-        errorMessage: ServerFailure.failureHandler(e).errorMessage,
-      );
-    }
+  Future<BaseResponse<List<ProductsDto>>> searchProducts({
+    required String query,
+    int? limit,
+    int? skip,
+    String? sortBy,
+    String? order,
+  }) {
+    return _safeApiCall(
+      () => _homeApiClient.searchProducts(
+        query: query,
+        limit: limit,
+        skip: skip,
+        sortBy: sortBy,
+        order: order,
+      ),
+    );
+  }
+
+  @override
+  Future<BaseResponse<ProductsDto>> getProductById(int id) {
+    return _safeApiCall(() => _homeApiClient.getProductById(id));
   }
 }

@@ -145,7 +145,7 @@ class ProfileScreen extends StatelessWidget {
                       ProfileMenuItem(
                         icon: Icons.favorite_border,
                         title: AppStrings.wishlist,
-                        onTap: () {},
+                        onTap: () => context.push(AppRoutes.wishlistScreen),
                       ),
                       ProfileMenuItem(
                         icon: Icons.location_on_outlined,

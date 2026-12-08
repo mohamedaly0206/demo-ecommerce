@@ -8,10 +8,21 @@ abstract class HomeRepoContract {
     required String categorySlug,
     int? limit,
     int? skip,
+    String? sortBy,
+    String? order,
   });
   Future<BaseResponse<List<ProductEntity>>> getAllProducts({
     int? limit,
     int? skip,
+    String? sortBy,
+    String? order,
+  });
+  Future<BaseResponse<List<ProductEntity>>> searchProducts({
+    required String query,
+    int? limit,
+    int? skip,
+    String? sortBy,
+    String? order,
   });
   Future<BaseResponse<ProductEntity>> getProductById(int id);
 }

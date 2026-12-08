@@ -1,17 +1,16 @@
 import 'package:demo_ecommerce/config/di/di.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../core/theme/theme.dart';
 import '../../../../core/values/app_strings.dart';
-import '../../../profile/presentation/cubit/profile_cubit.dart';
-import '../../../profile/presentation/cubit/profile_state.dart';
-import '../../domain/entities/category_entity.dart';
-import '../../domain/entities/product_entity.dart';
 import '../cubit/home_cubit.dart';
 import '../cubit/home_state.dart';
 import '../widgets/category_chip.dart';
+import '../widgets/home_header.dart';
+import '../widgets/home_search_bar.dart';
+import '../widgets/home_skeletons.dart';
 import '../widgets/product_card.dart';
+import '../widgets/sort_bottom_sheet.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -35,21 +34,15 @@ class _HomeScreenContent extends StatefulWidget {
 class _HomeScreenContentState extends State<_HomeScreenContent> {
   final TextEditingController _searchController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
-  String _searchQuery = '';
 
   @override
   void initState() {
     super.initState();
-    _searchController.addListener(() {
-      setState(() {
-        _searchQuery = _searchController.text.trim().toLowerCase();
-      });
-    });
     _scrollController.addListener(_onScroll);
   }
 
   void _onScroll() {
-    if (_searchQuery.isEmpty && _isBottom) {
+    if (_isBottom) {
       context.read<HomeCubit>().loadMoreProducts();
     }
   }
@@ -68,170 +61,118 @@ class _HomeScreenContentState extends State<_HomeScreenContent> {
     super.dispose();
   }
 
+  void _showSortSheet(BuildContext context) {
+    final cubit = context.read<HomeCubit>();
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (_) => SortBottomSheet(
+        currentSortBy: cubit.state.sortBy,
+        currentOrder: cubit.state.sortOrder,
+        onSortSelected: (sortBy, order) {
+          if (_scrollController.hasClients) {
+            _scrollController.jumpTo(0);
+          }
+          cubit.applySort(sortBy: sortBy, sortOrder: order);
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppTheme.background,
       body: SafeArea(
-        child: BlocConsumer<HomeCubit, HomeState>(
+        child: BlocListener<HomeCubit, HomeState>(
+          listenWhen: (previous, current) =>
+              previous.categoriesState.errorMessage !=
+                  current.categoriesState.errorMessage ||
+              previous.productsState.errorMessage !=
+                  current.productsState.errorMessage,
           listener: (context, state) {
-            if (state.categoriesState.errorMessage != null) {
+            final error =
+                state.categoriesState.errorMessage ??
+                state.productsState.errorMessage;
+            if (error != null) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text(state.categoriesState.errorMessage!),
-                  backgroundColor: Colors.red,
-                ),
-              );
-            } else if (state.productsState.errorMessage != null) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(state.productsState.errorMessage!),
+                  content: Text(error),
                   backgroundColor: Colors.red,
                 ),
               );
             }
           },
-          builder: (context, state) {
-            final categories = state.categoriesState.data ?? [];
-            final products = state.productsState.data ?? [];
-            final filteredProducts = _searchQuery.isEmpty
-                ? products
-                : products.where((p) {
-                    final title = p.title?.toLowerCase() ?? '';
-                    return title.contains(_searchQuery);
-                  }).toList();
-
-            return RefreshIndicator(
-              onRefresh: () async {
-                await context.read<HomeCubit>().refresh();
-              },
-              color: AppTheme.primary,
-              child: CustomScrollView(
-                controller: _scrollController,
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(12),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(12),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.grey.withValues(alpha: 0.1),
-                                      blurRadius: 10,
-                                      offset: const Offset(0, 5),
-                                    ),
-                                  ],
-                                ),
-                                child: const Icon(
-                                  Icons.menu,
-                                  color: AppTheme.primary,
-                                ),
-                              ),
-                              BlocBuilder<ProfileCubit, ProfileState>(
-                                builder: (context, profileState) {
-                                  final imageUrl =
-                                      profileState.userState.data?.image;
-                                  return CircleAvatar(
-                                    radius: 24,
-                                    backgroundColor:
-                                        AppTheme.primary.withValues(alpha: 0.1),
-                                    backgroundImage:
-                                        imageUrl != null && imageUrl.isNotEmpty
-                                            ? NetworkImage(imageUrl)
-                                            : null,
-                                    child: imageUrl == null || imageUrl.isEmpty
-                                        ? const Icon(
-                                            Icons.person,
-                                            color: AppTheme.primary,
-                                          )
-                                        : null,
-                                  );
-                                },
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 32),
-                          Text(
-                            AppStrings.explore,
-                            style: Theme.of(context).textTheme.displayLarge
-                                ?.copyWith(fontSize: 36),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            AppStrings.bestTrendyCollection,
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(fontSize: 18),
-                          ),
-                          const SizedBox(height: 32),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(16),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.grey.withValues(alpha: 0.05),
-                                  blurRadius: 15,
-                                  offset: const Offset(0, 5),
-                                ),
-                              ],
-                            ),
-                            child: TextField(
+          child: RefreshIndicator(
+            onRefresh: () => context.read<HomeCubit>().refresh(),
+            color: AppTheme.primary,
+            child: CustomScrollView(
+              controller: _scrollController,
+              slivers: [
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const HomeHeader(),
+                        const SizedBox(height: 32),
+                        Text(
+                          AppStrings.explore,
+                          style: Theme.of(context)
+                              .textTheme
+                              .displayLarge
+                              ?.copyWith(fontSize: 36),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          AppStrings.bestTrendyCollection,
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(fontSize: 18),
+                        ),
+                        const SizedBox(height: 32),
+                        BlocSelector<HomeCubit, HomeState, bool>(
+                          selector: (state) => state.hasActiveSort,
+                          builder: (context, hasActiveSort) {
+                            return HomeSearchBar(
                               controller: _searchController,
-                              decoration: InputDecoration(
-                                hintText: AppStrings.searchClothes,
-                                hintStyle: TextStyle(
-                                  color: Colors.grey.shade400,
-                                ),
-                                prefixIcon: const Icon(
-                                  Icons.search,
-                                  color: Colors.grey,
-                                ),
-                                suffixIcon: _searchQuery.isNotEmpty
-                                    ? IconButton(
-                                        icon: const Icon(
-                                          Icons.clear,
-                                          color: Colors.grey,
-                                        ),
-                                        onPressed: () =>
-                                            _searchController.clear(),
-                                      )
-                                    : Container(
-                                        margin: const EdgeInsets.all(8),
-                                        decoration: BoxDecoration(
-                                          color: AppTheme.primary,
-                                          borderRadius: BorderRadius.circular(
-                                            8,
-                                          ),
-                                        ),
-                                        child: const Icon(
-                                          Icons.tune,
-                                          color: Colors.white,
-                                          size: 20,
-                                        ),
-                                      ),
-                                border: InputBorder.none,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 32),
-                          _buildCategoriesSection(context, state, categories),
-                        ],
-                      ),
+                              hasActiveSort: hasActiveSort,
+                              onChanged: (value) =>
+                                  context.read<HomeCubit>().onSearchChanged(value),
+                              onClear: () {
+                                _searchController.clear();
+                                context.read<HomeCubit>().clearSearch();
+                              },
+                              onFilterTap: () => _showSortSheet(context),
+                            );
+                          },
+                        ),
+                        const SizedBox(height: 32),
+                        _CategoriesSection(
+                          onCategoryChanged: () {
+                            _searchController.clear();
+                            if (_scrollController.hasClients) {
+                              _scrollController.jumpTo(0);
+                            }
+                          },
+                        ),
+                      ],
                     ),
                   ),
-                  _buildProductsSection(context, state, filteredProducts),
-                  if (state.isLoadingMore)
-                    const SliverToBoxAdapter(
+                ),
+                const _ProductsSection(),
+                BlocSelector<HomeCubit, HomeState, bool>(
+                  selector: (state) => state.isLoadingMore,
+                  builder: (context, isLoadingMore) {
+                    if (!isLoadingMore) {
+                      return const SliverToBoxAdapter(child: SizedBox.shrink());
+                    }
+                    return const SliverToBoxAdapter(
                       child: Padding(
                         padding: EdgeInsets.symmetric(vertical: 20),
                         child: Center(
@@ -245,181 +186,178 @@ class _HomeScreenContentState extends State<_HomeScreenContent> {
                           ),
                         ),
                       ),
-                    ),
-                  const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                ],
-              ),
-            );
-          },
-        ),
-      ),
-    );
-  }
-
-  Widget _buildCategoriesSection(
-    BuildContext context,
-    HomeState state,
-    List<CategoryEntity> categories,
-  ) {
-    if (state.categoriesState.isLoading) {
-      return const SizedBox(
-        height: 44,
-        child: Center(
-          child: SizedBox(
-            width: 24,
-            height: 24,
-            child: CircularProgressIndicator(
-              strokeWidth: 2,
-              color: AppTheme.primary,
-            ),
-          ),
-        ),
-      );
-    }
-
-    if (state.categoriesState.errorMessage != null && categories.isEmpty) {
-      return Row(
-        children: [
-          Expanded(
-            child: Text(
-              state.categoriesState.errorMessage ??
-                  AppStrings.serverDefaultError,
-              style: const TextStyle(color: Colors.red),
-            ),
-          ),
-          TextButton(
-            onPressed: () => context.read<HomeCubit>().getCategories(),
-            child: const Text(AppStrings.retry),
-          ),
-        ],
-      );
-    }
-
-    if (categories.isEmpty) {
-      return const Text(
-        AppStrings.noCategoriesFound,
-        style: TextStyle(color: Colors.grey),
-      );
-    }
-
-    return SizedBox(
-      height: 44,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: categories.length,
-        separatorBuilder: (context, index) => const SizedBox(width: 12),
-        itemBuilder: (context, index) {
-          final category = categories[index];
-          final isSelected = state.selectedCategoryIndex == index;
-          return CategoryChip(
-            label: category.name ?? '',
-            isSelected: isSelected,
-            onTap: () {
-              if (state.selectedCategoryIndex != index) {
-                if (_scrollController.hasClients) {
-                  _scrollController.jumpTo(0);
-                }
-                context.read<HomeCubit>().selectCategory(
-                  index: index,
-                  categorySlug: category.slug,
-                );
-              }
-            },
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildProductsSection(
-    BuildContext context,
-    HomeState state,
-    List<ProductEntity> filteredProducts,
-  ) {
-    if (state.productsState.isLoading) {
-      return const SliverToBoxAdapter(
-        child: Padding(
-          padding: EdgeInsets.symmetric(vertical: 64),
-          child: Center(
-            child: CircularProgressIndicator(color: AppTheme.primary),
-          ),
-        ),
-      );
-    }
-
-    if (state.productsState.errorMessage != null && filteredProducts.isEmpty) {
-      return SliverToBoxAdapter(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Column(
-            children: [
-              const Icon(Icons.error_outline, color: Colors.red, size: 48),
-              const SizedBox(height: 12),
-              Text(
-                state.productsState.errorMessage ??
-                    AppStrings.serverDefaultError,
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.grey),
-              ),
-              const SizedBox(height: 16),
-              ElevatedButton(
-                onPressed: () {
-                  final categorySlug = state.selectedCategorySlug;
-                  if (categorySlug == null) {
-                    context.read<HomeCubit>().getAllProducts();
-                  } else {
-                    context.read<HomeCubit>().getProductsByCategory(
-                      categorySlug: categorySlug,
                     );
-                  }
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.primary,
+                  },
                 ),
-                child: const Text(
-                  AppStrings.retry,
-                  style: TextStyle(color: Colors.white),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    if (filteredProducts.isEmpty) {
-      return const SliverToBoxAdapter(
-        child: Padding(
-          padding: EdgeInsets.symmetric(vertical: 64),
-          child: Center(
-            child: Column(
-              children: [
-                Icon(Icons.inventory_2_outlined, size: 48, color: Colors.grey),
-                SizedBox(height: 12),
-                Text(
-                  AppStrings.noProductsFound,
-                  style: TextStyle(color: Colors.grey, fontSize: 16),
-                ),
+                const SliverToBoxAdapter(child: SizedBox(height: 24)),
               ],
             ),
           ),
         ),
-      );
-    }
-
-    return SliverPadding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      sliver: SliverGrid(
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          childAspectRatio: 0.7,
-          crossAxisSpacing: 16,
-          mainAxisSpacing: 16,
-        ),
-        delegate: SliverChildBuilderDelegate((context, index) {
-          return ProductCard(product: filteredProducts[index]);
-        }, childCount: filteredProducts.length),
       ),
+    );
+  }
+}
+
+class _CategoriesSection extends StatelessWidget {
+  final VoidCallback onCategoryChanged;
+
+  const _CategoriesSection({required this.onCategoryChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<HomeCubit, HomeState>(
+      buildWhen: (previous, current) =>
+          previous.categoriesState != current.categoriesState ||
+          previous.selectedCategoryIndex != current.selectedCategoryIndex,
+      builder: (context, state) {
+        final categories = state.categoriesState.data ?? [];
+
+        if (state.categoriesState.isLoading) {
+          return const CategorySkeletonList();
+        }
+
+        if (state.categoriesState.errorMessage != null && categories.isEmpty) {
+          return Row(
+            children: [
+              Expanded(
+                child: Text(
+                  state.categoriesState.errorMessage ??
+                      AppStrings.serverDefaultError,
+                  style: const TextStyle(color: Colors.red),
+                ),
+              ),
+              TextButton(
+                onPressed: () => context.read<HomeCubit>().getCategories(),
+                child: const Text(AppStrings.retry),
+              ),
+            ],
+          );
+        }
+
+        if (categories.isEmpty) {
+          return const Text(
+            AppStrings.noCategoriesFound,
+            style: TextStyle(color: Colors.grey),
+          );
+        }
+
+        return SizedBox(
+          height: 44,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: categories.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 12),
+            itemBuilder: (context, index) {
+              final category = categories[index];
+              final isSelected = state.selectedCategoryIndex == index;
+              return CategoryChip(
+                label: category.name ?? '',
+                isSelected: isSelected,
+                onTap: () {
+                  if (state.selectedCategoryIndex != index) {
+                    onCategoryChanged();
+                    context.read<HomeCubit>().selectCategory(
+                          index: index,
+                          categorySlug: category.slug,
+                        );
+                  }
+                },
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _ProductsSection extends StatelessWidget {
+  const _ProductsSection();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<HomeCubit, HomeState>(
+      buildWhen: (previous, current) =>
+          previous.productsState != current.productsState,
+      builder: (context, state) {
+        final products = state.productsState.data ?? [];
+
+        if (state.productsState.isLoading) {
+          return const ProductSkeletonGrid();
+        }
+
+        if (state.productsState.errorMessage != null && products.isEmpty) {
+          return SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.all(32),
+              child: Column(
+                children: [
+                  const Icon(Icons.error_outline, color: Colors.red, size: 48),
+                  const SizedBox(height: 12),
+                  Text(
+                    state.productsState.errorMessage ??
+                        AppStrings.serverDefaultError,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: Colors.grey),
+                  ),
+                  const SizedBox(height: 16),
+                  ElevatedButton(
+                    onPressed: () => context.read<HomeCubit>().refresh(),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppTheme.primary,
+                    ),
+                    child: const Text(
+                      AppStrings.retry,
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        if (products.isEmpty) {
+          return const SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 64),
+              child: Center(
+                child: Column(
+                  children: [
+                    Icon(
+                      Icons.inventory_2_outlined,
+                      size: 48,
+                      color: Colors.grey,
+                    ),
+                    SizedBox(height: 12),
+                    Text(
+                      AppStrings.noProductsFound,
+                      style: TextStyle(color: Colors.grey, fontSize: 16),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
+
+        return SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          sliver: SliverGrid(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              childAspectRatio: 0.7,
+              crossAxisSpacing: 16,
+              mainAxisSpacing: 16,
+            ),
+            delegate: SliverChildBuilderDelegate(
+              (context, index) => ProductCard(product: products[index]),
+              childCount: products.length,
+            ),
+          ),
+        );
+      },
     );
   }
 }

@@ -39,8 +39,7 @@ class CartRepoImp implements CartRepoContract {
           price: existing.price,
           imageUrl: existing.imageUrl,
           quantity: existing.quantity + itemDto.quantity,
-          selectedSize: existing.selectedSize,
-          selectedColor: existing.selectedColor,
+       
         );
       } else {
         dtos.add(itemDto);
@@ -73,8 +72,7 @@ class CartRepoImp implements CartRepoContract {
             price: current.price,
             imageUrl: current.imageUrl,
             quantity: quantity,
-            selectedSize: current.selectedSize,
-            selectedColor: current.selectedColor,
+         
           );
         }
       }
